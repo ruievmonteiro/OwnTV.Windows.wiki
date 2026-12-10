@@ -88,7 +88,7 @@ Microsoft.Testing.Platform. `native/mpv` DLL supply procedure is in
 
 ## Dependencies
 
-Full verified project references are in [Dependency Graph](Dependency-Graph.md).
+Full verified project references are in [Dependency Graph](Dependency-Graph).
 Production package reference verified in project files: `Microsoft.Data.Sqlite`.
 Test package reference verified: `xunit.v3`. Other native code dependencies in
 `THIRD_PARTY_NOTICES.md` are attributed separately, including libmpv and pinned

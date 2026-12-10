@@ -281,7 +281,7 @@ Verified relevant tests:
   `VodLibraryLazyEpisodesTests`, `VodEpisode*`, `VodWriterResyncTests`,
   `SourceResyncTests`, `SourceScopeTests`, `PlaylistEditAndPruneTests`,
   `EpgPersistenceTests`, `EpgSourceTests`, `F8PlaybackMatrixTests`.
-- Full automated test run result in [Build and Testing](Build-and-Testing.md).
+- Full automated test run result in [Build and Testing](Build-and-Testing).
 
 ## Upstream comparison
 

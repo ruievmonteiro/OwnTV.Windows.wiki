@@ -36,7 +36,7 @@ Connection string uses `Mode=ReadWriteCreate`, `Cache=Private`, `Pooling=true`,
 `DefaultTimeout=15`. Schema changes require migrations; shipped migrations are
 not edited. `MigrateAsync` applies pending ordered migrations in one transaction,
 uses `PRAGMA user_version`, already-applied replay handling. Current highest
-migration is `20`. See [Database Migrations](Database-Migrations.md).
+migration is `20`. See [Database Migrations](Database-Migrations).
 
 ## Schema
 
@@ -231,7 +231,7 @@ migration backup copy exists.
 
 ## Caches and files
 
-See [Cache Management](Cache-Management.md). `AppPaths`, `AssetFileStore`,
+See [Cache Management](Cache-Management). `AppPaths`, `AssetFileStore`,
 `ChannelLogoCache`, `VodArtwork`, `HeroImageLoader`, `FileSports*`, `AssetPaths`.
 Caches do not prove provider stream availability. No private log or real user
 database content was read.

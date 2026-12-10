@@ -403,7 +403,7 @@ Verified committed tests `tests/OwnTV.Infrastructure.Stalker.Tests`:
   `SourceResyncTests` `StalkerImporter_ReportsEmptyCatalogueInsteadOfSilentSuccess`.
 - `VodLibraryLazyEpisodesTests`, `VodWriterResyncTests`, `VodMetadataBatchTests`,
   `EpgPersistenceTests`, `EpgSourceTests`, `SourceScopeTests`, `SourceResyncTests`.
-- Full suite result in [Build and Testing](Build-and-Testing.md); no live
+- Full suite result in [Build and Testing](Build-and-Testing); no live
   Ministra / Stalker portal tested.
 
 ## Upstream comparison

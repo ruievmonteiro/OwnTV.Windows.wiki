@@ -16,7 +16,7 @@ Two meanings of “synchronization” are separate:
    source content into SQLite.
 2. **Local Sync** exchanges selected replicated facts with paired OwnTV peers;
    it is not a provider stream downloader. See [Synchronization](#local-sync)
-   and [Application Data Flow](Application-Data-Flow.md).
+   and [Application Data Flow](Application-Data-Flow).
 
 Shared catalog output `sources`, `categories`, `channels`, `vod_titles`,
 `vod_episodes`, `epg_programmes`, per-profile facts. `CatalogChanged`,
@@ -41,9 +41,9 @@ Shared catalog output `sources`, `categories`, `channels`, `vod_titles`,
   `StreamUrl`, `LogoUrl`, `IsRadio`; `Catchup*`, `EpgChannelId`, `DirectSource`,
   `DrmScheme`. `Channel.Catchup`, `CatchupDays`, `CatchupSource`, `CatchupType`,
   `CatchupCorrectionMin`.
-- Source-specific native IDs in [Domain Model](Domain-Model.md),
-  [Xtream Integration](Xtream-Integration.md), [M3U Integration](M3U-Integration.md),
-  [Stalker Integration](Stalker-Integration.md).
+- Source-specific native IDs in [Domain Model](Domain-Model),
+  [Xtream Integration](Xtream-Integration), [M3U Integration](M3U-Integration),
+  [Stalker Integration](Stalker-Integration).
 - Source `sync_live`, `sync_movies`, `sync_series`, `SyncScopeChoice`.
 - `SqliteChannelQuery.StreamAsync`, `SqliteCatalogStats`, `SqliteCategoryQuery`;
   `KidsChannelQuery`.
@@ -136,7 +136,7 @@ no separate Windows query claim),
 `IProgrammeQuery.ListAsync`, `StreamAsync`. Programme window filter `start_ms <
 to && end_ms > from`; channel filter in memory after SQL window; `EpgPriority`
 only `ListAsync`, not necessarily `StreamAsync`. `PlayerView`, `GuideView`.
-No claim `SqliteProgrammeQuery` applies `SlotMinutes`. See [Playback and EPG](Playback-and-EPG.md).
+No claim `SqliteProgrammeQuery` applies `SlotMinutes`. See [Playback and EPG](Playback-and-EPG).
 
 ## Re-sync + synchronization rules
 
@@ -286,7 +286,7 @@ only verified `removeMissing` + guard combination.
 - No auto matching, full upstream scheduler, `CatalogBackfill`, distributed
   transaction, real provider, or real peer verified.
 - No test was run against a real provider / peer; full automated suite result
-  recorded in [Build and Testing](Build-and-Testing.md).
+  recorded in [Build and Testing](Build-and-Testing).
 - No secrets / private URLs / actual catalog content reproduced.
 
 ## Source references

@@ -34,12 +34,12 @@ copyright or licensing terms.
 - Xtream, M3U/M3U8, Stalker; XMLTV EPG; provider EPG; cached guide; playback;
   optional external player; local sync; backup; recordings; Sports; updates;
   localization.
-- Windows CLI diagnostic switches documented in [Build and Testing](Build-and-Testing.md).
+- Windows CLI diagnostic switches documented in [Build and Testing](Build-and-Testing).
 
 ### Explicitly not claimed
 
 - No complete OwnTV_Mobile / OwnTV_Core feature parity; unknown cells in
-  [Feature Parity Matrix](Feature-Parity-Matrix.md).
+  [Feature Parity Matrix](Feature-Parity-Matrix).
 - No verified DRM-enabled playback; recognized non-`None` DRM schemes are
   refused in-app. No key material or unprotected in-app fallback. Verified
   `Unknown` scheme-name round-trip and external-player ordering discrepancies;
@@ -47,7 +47,7 @@ copyright or licensing terms.
 - No bundled IPTV content or legal authorization for third-party streams.
 - No real-provider, real-device, packaging, or rendered-UI validation performed
   for this Wiki; only automated tests and source inspection.
-- No ADRs recorded; see [ADR Index](ADR-Index.md).
+- No ADRs recorded; see [ADR Index](ADR-Index).
 
 ## Dependencies
 
@@ -64,7 +64,7 @@ supported tests. Unsupported DRM returns `DrmPolicy.UnsupportedErrorCode` when
 `DrmPolicy.Parse` maps the scheme to non-`None`, subject to verified
 scheme-name + external-player discrepancies. Unknown or incomplete upstream
 comparisons remain **Unknown**, not assumed
-absence. See [Known Limitations](Known-Limitations.md).
+absence. See [Known Limitations](Known-Limitations).
 
 ## Upstream comparison
 

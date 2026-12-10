@@ -27,7 +27,7 @@ year / rating / plot metadata in shown M3U movie construction; provider
 artwork from `tvg-logo`. `M3uPlaylistImporter.ImportAllAsync`. Source kind
 `m3u`. Re-sync + `PruneMissingVod`. **Explicit `live`** `type` / `tvg-type`
 blocks untagged progressive classification unless contradictory VOD / series
-tags are present; see [M3U Integration](M3U-Integration.md).
+tags are present; see [M3U Integration](M3U-Integration).
 
 ### Xtream
 
@@ -176,7 +176,7 @@ Series-specific but shared writer; `VodMetadataBatchTests`, `VodCategoryFilterTe
 `SourceScopeTests`, `SourceResyncTests`, `ProfileManagerTests`, `F8PlaybackMatrixTests`.
 No rendered `MoviesView`, real provider, real artwork, real download, real
 playback, or profile lock test run. Full automated suite passed in actual run;
-see [Build and Testing](Build-and-Testing.md).
+see [Build and Testing](Build-and-Testing).
 
 ## Upstream comparison
 

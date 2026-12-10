@@ -70,7 +70,7 @@ not delete provider rows. No universal cache TTL or cache encryption is claimed.
 SQLite `Microsoft.Data.Sqlite`; WAL; SQLite page cache `Private` is per
 connection, not a verified shared application cache. `CacheManagement` does not
 invent `cache-management` table. Application `SqliteVodLibraryStore` metadata
-and `SqliteEpgStore` details in [Data Persistence](Data-Persistence.md).
+and `SqliteEpgStore` details in [Data Persistence](Data-Persistence).
 File caches are outside SQLite and not automatically removed by source re-sync
 unless verified.
 
@@ -95,7 +95,7 @@ occurs in `AppLogger`; no private cache contents are reproduced.
 - No cache purge tool / disk size limit / encrypted cache is claimed.
 - No real provider cache run, rendered image run, offline run, or cache pressure
   test was performed; automated relevant tests are listed in
-  [Build and Testing](Build-and-Testing.md).
+  [Build and Testing](Build-and-Testing).
 - No private cache files were inspected.
 
 ## Source references

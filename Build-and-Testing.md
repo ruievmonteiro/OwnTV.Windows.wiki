@@ -19,7 +19,7 @@ version `0.3.3`. No commands or test results are invented.
   `src`, is referenced by `OwnTV.Desktop.App`, and builds transitively, but is
   **not listed in `OwnTV.Windows.sln`**. Solution build restore output includes
   it (18 total restored / built in observed output). See
-  [Repository Structure](Repository-Structure.md). Explicitly listed source
+  [Repository Structure](Repository-Structure). Explicitly listed source
   projects `OwnTV.Core`, `OwnTV.Application`, `OwnTV.Infrastructure.Storage`,
   `OwnTV.Infrastructure.Catalog`, `OwnTV.Backup.Own`, `OwnTV.Sync.Local`,
   `OwnTV.Player.Mpv`, `OwnTV.Desktop.App`, `OwnTV.Infrastructure.Stalker`,
@@ -100,7 +100,7 @@ README run command verified. `OwnTV.Desktop.App` output `net10.0-windows`;
 app `OnStartup`. Data location `AppPaths.DataRoot`, `portable.txt`, `data/`,
 otherwise `%LocalApplicationData%\OwnTV`. DB `owntv.db`. No actual app run.
 No secrets. No claim no migration on first run; `MigrateAsync`.
-No claim data safe across pre-1.0 builds. See [Database Migrations](Database-Migrations.md).
+No claim data safe across pre-1.0 builds. See [Database Migrations](Database-Migrations).
 
 ## Test
 

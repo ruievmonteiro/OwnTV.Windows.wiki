@@ -46,7 +46,7 @@ commit / push.
 2. **No OwnTV.Windows `LICENSE`.** No project-root `LICENSE`, `COPYING`, or
    project `CHANGELOG` at inspected commit. Can't infer OwnTV.Windows licensing
    from OwnTV_Core / OwnTV_Mobile GPL-3. No legal conclusion beyond recorded
-   attribution. See [GPL-3 Attribution](GPL-3-Attribution.md).
+   attribution. See [GPL-3 Attribution](GPL-3-Attribution).
 3. **No ADRs.** No ADR directory / individual ADRs in repo. Initial Wiki had
    placeholder `Home.md`; incomplete prior Wiki pages contained no ADRs. No
    minor ADRs created. `ADR Index`.
@@ -323,31 +323,31 @@ commit / push.
 
 ## Feature-specific known limitations
 
-- **Xtream:** [Xtream Integration](Xtream-Integration.md); `CatchupDays`,
+- **Xtream:** [Xtream Integration](Xtream-Integration); `CatchupDays`,
   `CatchupPreferHls`, `CatchupCorrectionMin`, `CatchupType`, `CatchupSource`,
   `CatchupDays`, `CatchupPreferHls`, `CatchupPreferHls`, `Referer`, `UserAgent`,
   `PreferHls`, `ServerTimeZone`, `GiveUpMs`, `DirectSource`, `DrmScheme`,
   `XtreamUrl.Xmltv`, `XtreamSchedule`, `Auth`, `MaxConnections`. No DRM.
-- **M3U:** [M3U Integration](M3U-Integration.md); explicit `live`, `Catchup*`,
+- **M3U:** [M3U Integration](M3U-Integration); explicit `live`, `Catchup*`,
   `EXTVLCOPT`, `KODIPROP`, `StreamHeaders`, `ManifestType`, `DRM`, `XMLTV`,
   `AutoMatch`, `Content`, `File`, `Series`, `Vod`, `CatchupCorrectionMin`,
   `CatchupType`, `CatchupSource`, `CatchupDays`, `CatchupPreferHls`. No content
   license inference. No arbitrary Core rescue. No key retention.
-- **Stalker:** [Stalker Integration](Stalker-Integration.md); real portal
+- **Stalker:** [Stalker Integration](Stalker-Integration); real portal
   variants, `Catchup*`, `is_series`, `get_profile`, `XMLTV`, `Match`, `ChannelMap`,
   `StreamTemplate`, `Signature`, `DeviceId`, `DeviceId2`, `SerialNumber`, `Login`,
   `Password`, `MAC`, `UserAgent`, `Referer`, `Cmd`, `CreateLink`. No claim
   `XtreamCatalogRollback` used for Stalker. No created source cleanup shown.
-- **EPG + playback:** [Playback and EPG](Playback-and-EPG.md); no full XMLTV,
+- **EPG + playback:** [Playback and EPG](Playback-and-EPG); no full XMLTV,
   matching, profile, schedule, retention, rendered. No invented.
-- **Catalog + sync:** [Catalog and Synchronization](Catalog-and-Synchronization.md);
-  [Application Data Flow](Application-Data-Flow.md); no complete sync + backup
+- **Catalog + sync:** [Catalog and Synchronization](Catalog-and-Synchronization);
+  [Application Data Flow](Application-Data-Flow); no complete sync + backup
   + scheduling + restart + provider test.
-- **Windows:** [Windows Architecture](Windows-Architecture.md);
-  [WPF Components](WPF-Components.md); [State Management](State-Management.md);
-  [Background Tasks](Background-Tasks.md); no exhaustive. `_f2Client`
+- **Windows:** [Windows Architecture](Windows-Architecture);
+  [WPF Components](WPF-Components); [State Management](State-Management);
+  [Background Tasks](Background-Tasks); no exhaustive. `_f2Client`
   disposal + `HeroVersions` + source update + `Mpv*`. No rendered.
-- **Upstream:** [Upstream References](Upstream-References.md); no claim
+- **Upstream:** [Upstream References](Upstream-References); no claim
   OwnTV_Core + OwnTV_Mobile maintained; no claim version mismatch resolved;
   no `Unknown` upgrade to `Verified`. No external upstream build test. No
   Core `core-1.0.72` substitution. No actual Mobile pinned SHA in OwnTV.Windows

@@ -222,7 +222,7 @@ not interpreted as provider rejection. No implicit retry-on-cancellation.
 - `ProfileManagerTests`, `PinGateTests`, `ProfilePinTests`, `VodPinTests`,
   `KidsChannelQueryTests`, `VodKidsFilterTests`, `VodCategoryFilterTests`.
 - `AssetFileStoreTests`, `OwnBackupPayloadCodecTests`, `F8InteropTests`.
-- Full suite result in [Build and Testing](Build-and-Testing.md).
+- Full suite result in [Build and Testing](Build-and-Testing).
 
 ## Upstream comparison
 

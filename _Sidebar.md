@@ -1,67 +1,67 @@
-### [Home](Home.md)
+### [Home](Home)
 
 #### Project
 
-- [Project Overview](Project-Overview.md)
-- [Project Scope](Project-Scope.md)
-- [Technology Stack](Technology-Stack.md)
-- [Upstream References](Upstream-References.md)
-- [GPL-3 Attribution](GPL-3-Attribution.md)
+- [Project Overview](Project-Overview)
+- [Project Scope](Project-Scope)
+- [Technology Stack](Technology-Stack)
+- [Upstream References](Upstream-References)
+- [GPL-3 Attribution](GPL-3-Attribution)
 
 #### Architecture
 
-- [Application Architecture](Application-Architecture.md)
-- [Repository Structure](Repository-Structure.md)
-- [Component Responsibilities](Component-Responsibilities.md)
-- [Dependency Graph](Dependency-Graph.md)
-- [Application Data Flow](Application-Data-Flow.md)
+- [Application Architecture](Application-Architecture)
+- [Repository Structure](Repository-Structure)
+- [Component Responsibilities](Component-Responsibilities)
+- [Dependency Graph](Dependency-Graph)
+- [Application Data Flow](Application-Data-Flow)
 
 #### Domain and Persistence
 
-- [Domain Model](Domain-Model.md)
-- [Data Persistence](Data-Persistence.md)
-- [Database Migrations](Database-Migrations.md)
-- [Cache Management](Cache-Management.md)
+- [Domain Model](Domain-Model)
+- [Data Persistence](Data-Persistence)
+- [Database Migrations](Database-Migrations)
+- [Cache Management](Cache-Management)
 
 #### Integrations
 
-- [Integrations Overview](Integrations-Overview.md)
-- [Xtream Integration](Xtream-Integration.md)
-- [M3U Integration](M3U-Integration.md)
-- [Stalker Integration](Stalker-Integration.md)
-- [Authentication](Authentication.md)
-- [HTTP Client](HTTP-Client.md)
+- [Integrations Overview](Integrations-Overview)
+- [Xtream Integration](Xtream-Integration)
+- [M3U Integration](M3U-Integration)
+- [Stalker Integration](Stalker-Integration)
+- [Authentication](Authentication)
+- [HTTP Client](HTTP-Client)
 
 #### Application Features
 
-- [Source Management](Source-Management.md)
-- [Catalog and Synchronization](Catalog-and-Synchronization.md)
-- [Live TV](Live-TV.md)
-- [Movies](Movies.md)
-- [Series](Series.md)
-- [Playback and EPG](Playback-and-EPG.md)
+- [Source Management](Source-Management)
+- [Catalog and Synchronization](Catalog-and-Synchronization)
+- [Live TV](Live-TV)
+- [Movies](Movies)
+- [Series](Series)
+- [Playback and EPG](Playback-and-EPG)
 
 #### Windows Implementation
 
-- [Windows Architecture](Windows-Architecture.md)
-- [WPF Components](WPF-Components.md)
-- [Navigation](Navigation.md)
-- [State Management](State-Management.md)
-- [Localization](Localization.md)
-- [Background Tasks](Background-Tasks.md)
+- [Windows Architecture](Windows-Architecture)
+- [WPF Components](WPF-Components)
+- [Navigation](Navigation)
+- [State Management](State-Management)
+- [Localization](Localization)
+- [Background Tasks](Background-Tasks)
 
 #### Porting
 
-- [Feature Parity Matrix](Feature-Parity-Matrix.md)
-- [Known Differences](Known-Differences.md)
-- [Known Limitations](Known-Limitations.md)
-- [Upstream References](Upstream-References.md)
+- [Feature Parity Matrix](Feature-Parity-Matrix)
+- [Known Differences](Known-Differences)
+- [Known Limitations](Known-Limitations)
+- [Upstream References](Upstream-References)
 
 #### Development
 
-- [Build and Testing](Build-and-Testing.md)
-- [Database Migrations](Database-Migrations.md)
+- [Build and Testing](Build-and-Testing)
+- [Database Migrations](Database-Migrations)
 
 #### Architecture Decisions
 
-- [ADR Index](ADR-Index.md)
+- [ADR Index](ADR-Index)

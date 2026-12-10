@@ -127,7 +127,7 @@ var handler = new SocketsHttpHandler
 
 Details only to verified degree inspected; no API key / secret value recorded.
 `TheIntroDbClient`, `TmdbVodClient`, `EspnSportsSource`, `GitHubReleaseSource`,
-`UpdateDownloader`, `THIRD_PARTY_NOTICES`. See [Known Limitations](Known-Limitations.md).
+`UpdateDownloader`, `THIRD_PARTY_NOTICES`. See [Known Limitations](Known-Limitations).
 
 ## Error handling
 

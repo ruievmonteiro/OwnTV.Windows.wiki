@@ -217,9 +217,9 @@ every feature in README was inspected in code for this Wiki. `Movies`, `Series`,
   specific localized strings / brand assets / generated sports tests can be
   attributed. **No upstream source file vendored by this Wiki.** No claim no
   upstream-derived code anywhere in OwnTV.Windows without full provenance.
-- **Porting differences** in [Known Differences](Known-Differences.md),
-  [Feature Parity Matrix](Feature-Parity-Matrix.md). **Unknown** gaps in
-  [Known Limitations](Known-Limitations.md). No new `Porting Decisions` page
+- **Porting differences** in [Known Differences](Known-Differences),
+  [Feature Parity Matrix](Feature-Parity-Matrix). **Unknown** gaps in
+  [Known Limitations](Known-Limitations). No new `Porting Decisions` page
   because no independent porting-decision record verified. No ADR.
 - No claim `OwnTV.Windows` project license. No claim user owns upstream.
   No claim original OwnTV developers approve. No claim release published.

@@ -206,8 +206,8 @@ recordings; VOD `VodDownloadService` handles offline downloads separately.
   `synchronous=NORMAL`, `foreign_keys=ON`, `busy_timeout=5000`, `temp_store=MEMORY`;
   SQLite pooling, private cache, read-write-create, default timeout `15`.
 
-See [Data Persistence](Data-Persistence.md) and
-[Database Migrations](Database-Migrations.md).
+See [Data Persistence](Data-Persistence) and
+[Database Migrations](Database-Migrations).
 
 ## HTTP operations
 
@@ -225,8 +225,8 @@ Provider calls are async and cancellation-aware. Verified clients:
 - XMLTV `XmltvEpgSource`: GET XML; `ResponseHeadersRead`; success check; stream
   `programme`; DTD ignore; no external XML resolver.
 - EPG Xtream: `ShortEpgAsync`, `ScheduleAsync`, optional archive; Xtream `CatchupUrl`.
-- Metadata / logos / sports / update helpers exist; see [HTTP Client](HTTP-Client.md),
-  [Cache Management](Cache-Management.md), [Upstream References](Upstream-References.md).
+- Metadata / logos / sports / update helpers exist; see [HTTP Client](HTTP-Client),
+  [Cache Management](Cache-Management), [Upstream References](Upstream-References).
 
 Global network configuration uses `ProxyConfig`, `DnsConfig`, `NetworkClientFactory`.
 Provider base URLs and credentials come from user source/settings, not hard-coded
@@ -277,7 +277,7 @@ content providers.
   `_refreshCts`, `_loadCts`, sync cancellation, and download cancellation are
   implemented in relevant views/services.
 - Some startup background calls pass `CancellationToken.None`; see
-  [Background Tasks](Background-Tasks.md). Not all provider calls are cancellable
+  [Background Tasks](Background-Tasks). Not all provider calls are cancellable
   if the callee does not expose cancellation.
 
 ## Upstream comparison
@@ -296,7 +296,7 @@ content providers.
 - No complete error-path test for every exception in every provider / view.
 - No rendered WPF, real-provider, real-device, DRM, packaging, or concurrency
   stress test was run for this documentation task; automated suite result is
-  recorded in [Build and Testing](Build-and-Testing.md).
+  recorded in [Build and Testing](Build-and-Testing).
 
 ## Source references
 

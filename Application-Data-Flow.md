@@ -16,7 +16,7 @@ directly to mpv on initial catalog import. Playback receives a resolved URL
 separately.
 
 No path claims full parity; verified differences are in
-[Known Differences](Known-Differences.md).
+[Known Differences](Known-Differences).
 
 ## Source import flow
 
@@ -310,7 +310,7 @@ compatibility.
   `src/OwnTV.Desktop.App/Views/{SettingsView,MainWindow,PlayerView,GuideView,MoviesView,MoreView}.xaml.cs`.
 - `src/OwnTV.Sync.Local/{SyncCoordinator,SyncEndpointHandler,MergeEngine,SyncProtocol,HmacRequestSigner}.cs`;
   `src/OwnTV.Backup.Own/{OwnBackupPayloadCodec,CoreBackupJson,AssetPaths}.cs`.
-- Relevant tests listed in [Repository Structure](Repository-Structure.md),
+- Relevant tests listed in [Repository Structure](Repository-Structure),
   especially `XtreamCatalogImporterTests`, `XtreamCatalogParserTests`,
   `M3uPlaylistParserTests`, `M3uPhase3Tests`, `M3uVodTests`,
   `StalkerCatalogImporterTests`, `StalkerPortalSourceTests`, `StalkerEpgTests`,

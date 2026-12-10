@@ -171,7 +171,7 @@ tests + `VodEpisodeMerge`. `SourceScopeTests`, `SourceResyncTests`,
 `PlaylistEditAndPruneTests`, `VodDownloadServiceTests`, `F8PlaybackMatrixTests`.
 Only actual committed test names / inspected test content claimed; full suite
 passed in actual run; no real provider / rendered test. Full suite result
-[Build and Testing](Build-and-Testing.md).
+[Build and Testing](Build-and-Testing).
 
 ## Upstream comparison
 
@@ -190,7 +190,7 @@ passed in actual run; no real provider / rendered test. Full suite result
   provider extras are populated by every provider.
 - Explicit `live` M3U doesn't suppress contradictory explicit VOD / series
   tags; it blocks only untagged progressive classification. Source-comment scope
-  is verified in [M3U Integration](M3U-Integration.md).
+  is verified in [M3U Integration](M3U-Integration).
 - No claim interactive resume-or-start-over prompt, previous-episode callback
   in `PlayerView`, cloud sync, DRM, or external-player header forwarding.
   `MoviesView.FindNextEpisodeAsync` + `PlayEpisodeAsync` implement verified

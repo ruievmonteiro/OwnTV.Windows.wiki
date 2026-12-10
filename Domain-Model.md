@@ -103,7 +103,7 @@ classDiagram
 Mermaid relationships show logical identities; actual SQLite foreign keys differ:
 `channels.category_id` has no `ON DELETE`, `vod_episodes` has no FK,
 `vod_favorites` / `vod_history` / `vod_progress` keys are not all source FKs.
-See [Data Persistence](Data-Persistence.md).
+See [Data Persistence](Data-Persistence).
 
 ## Invariants verified in source
 
@@ -156,7 +156,7 @@ See [Data Persistence](Data-Persistence.md).
 | `ChannelFavorite` | `SqliteChannelFavoriteStore`; shared `sync_facts` section `Favorites`; key `ChannelFavoriteKeys.Build(profileId, channelKey)`, JSON `name`, `updated_at_ms`, `device_id`, `deleted`. |
 
 Live favorites intentionally reuse replicated facts rather than a separate
-store. See [Data Persistence](Data-Persistence.md).
+store. See [Data Persistence](Data-Persistence).
 
 ## Error handling
 

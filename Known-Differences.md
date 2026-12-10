@@ -6,8 +6,8 @@ Summarize verified implementation differences between OwnTV.Windows, upstream
 OwnTV_Core `core-1.0.72`, and upstream OwnTV_Mobile at verified commit
 `04db02b8ae6b6a73d6d8b787033ea0b17f4d6c9a`, without claiming full parity or
 treating **Unknown** as absence. Central table:
-[Feature Parity Matrix](Feature-Parity-Matrix.md). Limitations not parity
-differences: [Known Limitations](Known-Limitations.md).
+[Feature Parity Matrix](Feature-Parity-Matrix). Limitations not parity
+differences: [Known Limitations](Known-Limitations).
 
 ## Source identification + status
 
@@ -244,7 +244,7 @@ blank-value doc
 contradiction, `XtreamClient` comment contradiction, `PlayerView` EPG priority,
 Kids EPG key filtering, no auto match, no recurring scheduler, no DRM, no full
 XMLTV, no real test. Remaining work must be confirmed separately; no claim
-approved implementation. See [Known Limitations](Known-Limitations.md).
+approved implementation. See [Known Limitations](Known-Limitations).
 
 ## Source references
 
@@ -256,4 +256,4 @@ approved implementation. See [Known Limitations](Known-Limitations.md).
   `THIRD_PARTY_NOTICES`, `ToDo`, `AGENTS`.
 - **Upstream Core:** `ahXN00/OwnTV_Core`, `core-1.0.72`, commit `2f5ff5368fd9218511a7632f44a3a97847aca359`, `XtreamSyncer`, `M3uSyncer`, `StalkerSyncer`, `SyncSupport`, `SyncManager`, `AutoRefresh`, `CatalogSyncScheduler`, `Epg*`, `Catchup*`, `DrmPolicy`, `SourceEditor`, `OwnBackup`, `CHANGELOG`, `LICENSE`.
 - **Upstream Mobile:** `ahXN00/OwnTV_Mobile`, commit `04db02b8ae6b6a73d6d8b787033ea0b17f4d6c9a`, `AddSourceForm`, `AddSourcePage`, `PlayerScreen`, `GuideViewModel`, `EpgSourcesViewModel`, `LocalSync*`, `More`, `Movies`, `Series`, `README`, `LICENSE`, `gradle/libs.versions.toml`.
-- No rendered test; full automated suite result only as recorded in [Build and Testing](Build-and-Testing.md).
+- No rendered test; full automated suite result only as recorded in [Build and Testing](Build-and-Testing).

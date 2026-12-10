@@ -16,7 +16,7 @@ creates one `MainWindow`. `PlayerView` overlays. No ASP.NET / WPF Frame
 navigation, `NavigationService`, `Page`, `NavigationWindow`, or external router
 verified. No claim browser-style history. `MainWindow._view`,
 `MainWindow._returnView`, `MainWindow._navigatingFromPlayer`.
-See [Windows Architecture](Windows-Architecture.md).
+See [Windows Architecture](Windows-Architecture).
 
 ## `ShellView`
 
@@ -68,7 +68,7 @@ No claim `GuideView` / `MoviesView` maintain own history.
 `MoviesView`, `GuideView`, `LiveView`. `MoreView`. `LocalSyncView`. `PairDeviceWindow`,
 `SyncDevicesWindow`, `BackupPasswordWindow`, `BackupPreviewWindow`, `UpdateWindow`,
 `ChannelChoiceWindow`, `PinPrompt`. No invented `SourceManagementView`.
-See [Source Management](Source-Management.md).
+See [Source Management](Source-Management).
 
 ## Playback navigation
 
@@ -82,7 +82,7 @@ calls `OpenChannelAsync`. `PlayerView.ChannelNeighbour`. `PlayerView.PlayAsync`,
 `MoviesView.FindNextEpisodeAsync`, `PlayEpisodeAsync`. `PlayerView._vodNext`.
 `MainWindow._returnView`. `MainWindow._navigatingFromPlayer`. No claim `PlayerView` navigates
 `ShellView` itself; `MainWindow` does. No claim live `Next` / `Previous` uses VOD.
-`SportsView`. `Home`. No DRM bypass. See [Playback and EPG](Playback-and-EPG.md).
+`SportsView`. `Home`. No DRM bypass. See [Playback and EPG](Playback-and-EPG).
 
 ## Keyboard + mouse + focus
 
@@ -112,7 +112,7 @@ not claimed translated. `AppLanguages`. `Profile`. `CurrentProfile`.
 `RolloutFeature`. `SettingsCatalog`. `GeneralSettings`. `FeatureFlags`. Kids /
 PIN filtering doesn't change `ShellView` enum. Sports `RolloutFeature.F7`.
 `MainWindow.LoadProfileAsync`, `OnProfileClick`. No claim per-profile navigation
-history. See [Localization](Localization.md), [State Management](State-Management.md).
+history. See [Localization](Localization), [State Management](State-Management).
 
 ## Persistence + errors + cancellation
 

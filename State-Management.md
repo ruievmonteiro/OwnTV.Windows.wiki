@@ -81,7 +81,7 @@ document `general.values`; `SaveGeneralSettingAsync`; `GeneralSettings.With`;
 `SqliteEpgSettings.SaveStalkerMacAsync`, `LoadStalkerMacsAsync`. `SqliteUpdateSettings`.
 `SqliteSyncSettings`, `SyncPreferences`, `SaveAsync`, `SetAutoSyncAsync`. `Source.Epg*`,
 `Source.Sync*`, `Source.Provider*`. No actual setting values printed. No claim
-all settings are encrypted. See [Data Persistence](Data-Persistence.md).
+all settings are encrypted. See [Data Persistence](Data-Persistence).
 
 ### Catalog + provider + VOD + EPG
 

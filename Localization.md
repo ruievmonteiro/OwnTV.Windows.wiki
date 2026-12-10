@@ -26,7 +26,7 @@ provides 26 satellite resource files converted into `Strings.*.resx`, but that
 is upstream attribution, **not proof OwnTV.Windows has 26 languages**.
 OwnTV_Mobile README says 26 languages in Mobile; **not applied to Windows**.
 Inspected OwnTV.Windows `Resources/Strings*.resx` includes verified satellite
-files listed in [Repository Structure](Repository-Structure.md); not exhaustive
+files listed in [Repository Structure](Repository-Structure); not exhaustive
 key coverage. At this checkout, `Resources/Strings.*.resx` contains **28
 satellite** files, plus neutral `Strings.resx`; `AppLanguages` lists **28
 cultures**. This is a file / culture count, not a claim every key exists in

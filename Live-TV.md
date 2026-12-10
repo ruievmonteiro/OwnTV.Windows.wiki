@@ -25,8 +25,8 @@ appear in verified guide query.**
 ## Import
 
 `CatalogWriter`, `CatalogImportSession`, provider importers; `CatalogChannelDraft`.
-Source kinds [Xtream Integration](Xtream-Integration.md), [M3U Integration](M3U-Integration.md),
-[Stalker Integration](Stalker-Integration.md). `Source.SyncLive`, `sync_live`.
+Source kinds [Xtream Integration](Xtream-Integration), [M3U Integration](M3U-Integration),
+[Stalker Integration](Stalker-Integration). `Source.SyncLive`, `sync_live`.
 Channel name cleanup, `SortKey`, `native_id`, `name_search`, `CategoryName`.
 `M3uPlaylistParser.LooksLikeRadio`, `IsRadio`. Xtream live `is_radio=false`;
 Stalker `IsRadio=false` shown. Radio is Live TV, not separate provider. No
@@ -105,7 +105,7 @@ favorites on import.
 `EpgProgrammes`. Source kinds with `RefreshEpgAsync`: Xtream + Stalker only
 for source EPG; standalone XMLTV feeds separate. M3U attaches XMLTV `EpgFeed`
 not `AppServices.RefreshEpgAsync(sourceId)`. `RefreshDueEpgSourcesAsync`.
-See [Playback and EPG](Playback-and-EPG.md).
+See [Playback and EPG](Playback-and-EPG).
 
 ## Catch-up
 
@@ -116,7 +116,7 @@ See [Playback and EPG](Playback-and-EPG.md).
 `StepTimeshiftAsync`, `GoLiveAsync`, `OnCatchup`, `OnTimeshiftBackward`,
 `OnTimeshiftForward`, `UpdateCatchupAvailabilityAsync`. `GuideView.OnWatchCatchup`.
 No claim `Channel.Catchup` proves provider returns valid archive. Availability
-vs resolution difference documented. See [Playback and EPG](Playback-and-EPG.md#catch-up-and-timeshift).
+vs resolution difference documented. See [Playback and EPG](Playback-and-EPG#catch-up-and-timeshift).
 
 ## Persistence
 
@@ -166,7 +166,7 @@ no real provider / rendered test.
   provider EPG, profile, or favorites runtime tested. Automated tests only.
 - Explicit `live` M3U `type` / `tvg-type` blocks untagged progressive
   classification; contradictory VOD / series tags still win; source comment
-  says `always wins`. See [M3U Integration](M3U-Integration.md).
+  says `always wins`. See [M3U Integration](M3U-Integration).
 - No claim Stalker `Catchup*`, Xtream `Catchup` fields, or M3U catch-up fields
   are populated by every importer; source-specific inspection governs.
 - No auto matching verified. No `CatchupButton` visibility guarantee of

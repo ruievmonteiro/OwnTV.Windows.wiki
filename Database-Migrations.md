@@ -170,7 +170,7 @@ Relevant verified tests:
   `VodLibraryLazyEpisodesTests`, `VodLibraryPagingTests`, `VodMetadataBatchTests`.
 - `SyncPersistenceTests`, `SyncStateStoreTests`, `ChannelFavoriteStoreTests`.
 - Migration-adjacent persistence in all Storage tests.
-- Full automated suite run result recorded in [Build and Testing](Build-and-Testing.md);
+- Full automated suite run result recorded in [Build and Testing](Build-and-Testing);
   no separate migration-upgrade matrix test was independently authored for this
   Wiki task.
 

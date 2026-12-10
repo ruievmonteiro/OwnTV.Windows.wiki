@@ -102,7 +102,7 @@ not `MoreLeafKind`. `OnMore*`, `OnMoreSettingsRequested`, `OnMoreProfilesRequest
 `FontFamily`. `OwnTVIcons`, `Resources/Brand`, `Resources/Fonts`. `UiFontFamily`,
 `UiFontSize`, `PopupFontFamily`, `PopupFontSize`, `AccentBrush`, `SurfaceBrush`.
 `TranslationSource`, `.resx`, `AppLanguages`, `ServiceErrors`. No claim rendered
-dark / light / accent / scale / font test. See [Localization](Localization.md).
+dark / light / accent / scale / font test. See [Localization](Localization).
 
 ## Events + commands + dispatcher
 

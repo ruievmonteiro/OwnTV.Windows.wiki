@@ -203,8 +203,8 @@ Matching verified:
 
 SQLite `sources`, `categories`, `channels`, `vod_titles`, `vod_episodes`,
 `epg_programmes`, `epg_feeds`, `sync_facts`, `settings`. Source provider
-credentials + network secrets verified in [Authentication](Authentication.md)
-and [Data Persistence](Data-Persistence.md); no actual secrets output. `.own`
+credentials + network secrets verified in [Authentication](Authentication)
+and [Data Persistence](Data-Persistence); no actual secrets output. `.own`
 backup / local sync source-related facts separate. Source delete order +
 retained per-profile facts verified. No claim source delete securely erases
 freed SQLite pages, WAL history, backups, logs, provider accounts, or remote
@@ -236,7 +236,7 @@ consume `CatalogChanged` but don't construct infrastructure. Relevant tests
 `SourceScopeTests`, `SourceFilterTests`, `SourceCountsTests`, `CatalogStorageTests`,
 `CatalogWriterDeleteSourceTests`, `PlaylistEditAndPruneTests`, `PlaylistPreferencesTests`,
 `ProfileManagerTests`, `VodPinTests`, `KidsChannelQueryTests`, `ConnectionProbeRunTests`,
-`SourceConnectionTestStoreTests`. Full suite result in [Build and Testing](Build-and-Testing.md).
+`SourceConnectionTestStoreTests`. Full suite result in [Build and Testing](Build-and-Testing).
 
 ## Upstream comparison
 

@@ -384,7 +384,7 @@ catch-up is downloaded locally; provider returns stream. `SqliteEpgStore`
 stores `CatchupUrl`. `CatchupDays`. `CatchupType`. `CatchupSource`. `M3U`
 `Flussonic`,
 `XtreamStyle`, `append`, `shift`, `timeshift`, `default`, `xc`, `xtream`, custom
-template details in [M3U Integration](M3U-Integration.md).
+template details in [M3U Integration](M3U-Integration).
 
 ## Persistence + profile + source effects
 

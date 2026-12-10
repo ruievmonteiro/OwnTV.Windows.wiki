@@ -46,7 +46,7 @@ the window from opening.
 - Single libmpv playback path, optional external player handoff, EPG grid, VOD
   playback, resume, catch-up. In-app DRM-declared streams are explicitly refused
   rather than played unprotected; verified external-player ordering discrepancy
-  is documented in [Playback and EPG](Playback-and-EPG.md).
+  is documented in [Playback and EPG](Playback-and-EPG).
 
 ### Project scope exclusions verified in inspected source
 
@@ -107,9 +107,9 @@ flowchart TD
 - Playback errors are mapped by `PlayerView.LocalizePlaybackError`; failed starts
   are shown and logged; in-app DRM refusal never falls back to unprotected
   playback; verified external-player ordering discrepancy is separate.
-- See [Application Architecture](Application-Architecture.md),
-  [Catalog and Synchronization](Catalog-and-Synchronization.md), and
-  [Known Limitations](Known-Limitations.md).
+- See [Application Architecture](Application-Architecture),
+  [Catalog and Synchronization](Catalog-and-Synchronization), and
+  [Known Limitations](Known-Limitations).
 
 ## Upstream comparison
 
@@ -126,10 +126,10 @@ flowchart TD
   and `ToDo.md` state that its click action and version data are not implemented.
 - No automated test in this task exercised a real external provider, real device,
   installed Windows package, or rendered WPF session; see
-  [Build and Testing](Build-and-Testing.md).
+  [Build and Testing](Build-and-Testing).
 - No OwnTV.Windows root `LICENSE` was present at the inspected commit; do not
   infer its license from upstream GPL-3 references. See
-  [GPL-3 Attribution](GPL-3-Attribution.md).
+  [GPL-3 Attribution](GPL-3-Attribution).
 
 ## Source references
 

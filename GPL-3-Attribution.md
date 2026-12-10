@@ -94,8 +94,8 @@ license addition, source relicensing, or upstream ownership is invented.
    repo notice not OwnTV.Windows. No private URLs. No claim other repository
    code vendored.
 3. **OwnTV_Core `core-1.0.72`.** Full SHA `2f5ff...`, GPL-3.0; F5 / F6 / F7 /
-   F8 details in [Localization](Localization.md), [Project Overview](Project-Overview.md),
-   [Upstream References](Upstream-References.md). `F5` home feed / download
+   F8 details in [Localization](Localization), [Project Overview](Project-Overview),
+   [Upstream References](Upstream-References). `F5` home feed / download
    ramp / transfer rate / episode order / recording / reminders; `F7` Sports;
    `F8` validation + rollout; `F6` `.resx`; no source file vendored. `F8`
    fixtures / flags no third-party code / key / service. `F7` ESPN details

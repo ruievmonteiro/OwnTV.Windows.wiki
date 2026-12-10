@@ -188,7 +188,7 @@ flowchart TD
 
 No cycle is introduced by documenting these links. Build with warnings as errors.
 Migration failure stops app startup. Provider failures follow
-[Known Limitations](Known-Limitations.md); diagnostic redaction `NetworkRedaction`
+[Known Limitations](Known-Limitations); diagnostic redaction `NetworkRedaction`
 exists but does not mean every provider error is guaranteed secret-free.
 
 ## Upstream comparison

@@ -93,7 +93,7 @@ enabled. `PlayerView.IsActive` closed on navigation; `_navigatingFromPlayer`.
 `PlayerView.BackRequested`. `OnPlayerBack`. Return. `NavSearch`, `NavHome`,
 `NavLive`, `NavSports`, `NavGuide`, `NavMovies`, `NavSeries`, `NavDownloads`,
 `NavMore`. `NavDownloads` active when Movies + `_moviesView.HasDownloads`.
-No claim `DownloadsView` separate shell route. See [Navigation](Navigation.md).
+No claim `DownloadsView` separate shell route. See [Navigation](Navigation).
 
 ### Settings + More
 
@@ -165,7 +165,7 @@ handler uses `Dispatcher`. No global event ordering guarantee claimed.
 current culture → Portuguese → key. No claim all translations are complete.
 Application `TranslationSource` `Get` returns localized string / key. XAML
 binds `[key]`, code uses `T.Get`. `T.LanguageChanged`, `OnLanguageChanged`.
-No invented `IStringLocalizer`. See [Localization](Localization.md).
+No invented `IStringLocalizer`. See [Localization](Localization).
 
 ## Background tasks
 
@@ -181,7 +181,7 @@ fire-and-forget `_ =`, `FireAndForget`. `Task.Run` in MainWindow `OpenChannelAsy
 `async void` event handlers. `CancellationTokenSource`. `AppServices.DisposeAsync`,
 `App.OnExit`. No separate `BackgroundService`, `IHostedService`, Android
 WorkManager, Windows scheduled task, tray service verified. No claim recurring
-provider refresh. See [Background Tasks](Background-Tasks.md).
+provider refresh. See [Background Tasks](Background-Tasks).
 
 ## Dispatcher + async
 
@@ -225,7 +225,7 @@ shown to local user; Wiki reproduces no private data.
 `AppServices` constructs `_playlistClient`, `_f2Client`, `_introClient`,
 `_sportsClient`; `RebuildNetworkClients`; `NetworkClientFactory`. `Xtream`,
 `XmltvEpg`, `XtreamImporter`, `Stalker*`, `M3U`, `Vod*`, `Sync*`, `Backup*`,
-`Recording*`, `Update*`. Project references in [Dependency Graph](Dependency-Graph.md).
+`Recording*`, `Update*`. Project references in [Dependency Graph](Dependency-Graph).
 No app source modified by this Wiki.
 
 ## Tests
@@ -265,7 +265,7 @@ No test name invented. No placeholder pages.
 - No separate `DownloadsView` shell `ShellView`; Downloads uses
   `OnNavigateDownloads` + `MoviesView.ShowDownloads`.
 - No `SeriesView`; Series uses `MoviesView(VodKind.Series)`.
-- No `ADR` recorded; see [ADR Index](ADR-Index.md).
+- No `ADR` recorded; see [ADR Index](ADR-Index).
 
 ## Source references
 

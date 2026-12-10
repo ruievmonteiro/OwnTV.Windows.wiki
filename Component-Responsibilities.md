@@ -92,7 +92,7 @@ flowchart LR
 
 ## Dependencies
 
-Verified dependency direction is documented in [Dependency Graph](Dependency-Graph.md).
+Verified dependency direction is documented in [Dependency Graph](Dependency-Graph).
 Core has no package references. Application depends only on Core. Catalog depends
 on Core + Storage. Storage depends on Core + Backup + SQLite. Player depends on
 Core + Application. Sync depends on Core + Application. Desktop references all

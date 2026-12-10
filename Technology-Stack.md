@@ -73,16 +73,16 @@ flowchart TD
     Native[mpv-2.dll] --> Player
 ```
 
-Full verified project graph: [Dependency Graph](Dependency-Graph.md).
+Full verified project graph: [Dependency Graph](Dependency-Graph).
 
 ## Error handling
 
 - `TreatWarningsAsErrors` makes warnings fail build; code-style enforcement is on.
 - `StorageDatabase.MigrateAsync` wraps migration failure; `App.OnStartup` shuts
   down after displaying an error.
-- Network errors are provider-specific; see [HTTP Client](HTTP-Client.md),
-  [Xtream Integration](Xtream-Integration.md), [M3U Integration](M3U-Integration.md),
-  [Stalker Integration](Stalker-Integration.md).
+- Network errors are provider-specific; see [HTTP Client](HTTP-Client),
+  [Xtream Integration](Xtream-Integration), [M3U Integration](M3U-Integration),
+  [Stalker Integration](Stalker-Integration).
 - Native mpv initialization / command failures map to `MpvPlayer.MpvUnavailableException`
   or `MpvPlaybackError`; unsupported DRM stops current output and refuses
   unprotected playback.
@@ -110,7 +110,7 @@ upstream details here are attributed to their inspected repositories.
 - No real-device, real-provider, DRM, rendering, accessibility, localization,
   packaging, or provider certification test was run.
 - No separate `LICENSE` for OwnTV.Windows was found; upstream GPL-3 does not
-  establish Windows licensing. See [GPL-3 Attribution](GPL-3-Attribution.md).
+  establish Windows licensing. See [GPL-3 Attribution](GPL-3-Attribution).
 
 ## Source references
 

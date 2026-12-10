@@ -11,7 +11,7 @@ it does not claim to be officially connected to the original OwnTV developers.
 The primary implementation targets `net10.0-windows`. Shared domain, application,
 catalog, persistence, synchronization, player, and infrastructure projects target
 `net10.0`. Build and test requirements are recorded in
-[Build and Testing](Build-and-Testing.md).
+[Build and Testing](Build-and-Testing).
 
 ## Supported source kinds
 
@@ -19,46 +19,46 @@ Verified `Source.Kind` values are `m3u`, `xtream`, and `stalker`. M3U accepts
 M3U/M3U8 content from a local file or HTTP(S) origin. Xtream imports Live TV,
 Movies, and Series from an Xtream Codes panel. Stalker imports a Ministra /
 Stalker portal. Source configuration and import entry points are documented in
-[Source Management](Source-Management.md), [Xtream Integration](Xtream-Integration.md),
-[M3U Integration](M3U-Integration.md), and [Stalker Integration](Stalker-Integration.md).
+[Source Management](Source-Management), [Xtream Integration](Xtream-Integration),
+[M3U Integration](M3U-Integration), and [Stalker Integration](Stalker-Integration).
 
 ## Architecture overview
 
-- [Application Architecture](Application-Architecture.md) — composition,
+- [Application Architecture](Application-Architecture) — composition,
   execution, data flow, dependencies, error handling.
-- [Repository Structure](Repository-Structure.md) — solution, projects, tests,
+- [Repository Structure](Repository-Structure) — solution, projects, tests,
   native components, scripts, documentation.
-- [Component Responsibilities](Component-Responsibilities.md) — ownership of
+- [Component Responsibilities](Component-Responsibilities) — ownership of
   domain, application, infrastructure, playback, synchronization, and UI work.
-- [Dependency Graph](Dependency-Graph.md) — verified project references.
-- [Domain Model](Domain-Model.md) — verified domain records and identities.
-- [Data Persistence](Data-Persistence.md) — SQLite schema, transactions,
+- [Dependency Graph](Dependency-Graph) — verified project references.
+- [Domain Model](Domain-Model) — verified domain records and identities.
+- [Data Persistence](Data-Persistence) — SQLite schema, transactions,
   locations, sensitive fields, migrations, caches.
-- [Windows Architecture](Windows-Architecture.md) — WPF shell, views, native
+- [Windows Architecture](Windows-Architecture) — WPF shell, views, native
   rendering, dispatcher, navigation, state, localization, background work.
 
 ## Features
 
-- [Integrations Overview](Integrations-Overview.md)
-- [Catalog and Synchronization](Catalog-and-Synchronization.md)
-- [Source Management](Source-Management.md)
-- [Live TV](Live-TV.md)
-- [Movies](Movies.md)
-- [Series](Series.md)
-- [Playback and EPG](Playback-and-EPG.md)
-- [Catalog query and filtering](Catalog-and-Synchronization.md#catalog-queries-and-filtering)
-- [Catch-up and timeshift](Playback-and-EPG.md#catch-up-and-timeshift)
+- [Integrations Overview](Integrations-Overview)
+- [Catalog and Synchronization](Catalog-and-Synchronization)
+- [Source Management](Source-Management)
+- [Live TV](Live-TV)
+- [Movies](Movies)
+- [Series](Series)
+- [Playback and EPG](Playback-and-EPG)
+- [Catalog query and filtering](Catalog-and-Synchronization#catalog-queries-and-filtering)
+- [Catch-up and timeshift](Playback-and-EPG#catch-up-and-timeshift)
 
 ## Porting and limitations
 
-- [Feature Parity Matrix](Feature-Parity-Matrix.md) — verified comparisons with
+- [Feature Parity Matrix](Feature-Parity-Matrix) — verified comparisons with
   OwnTV_Core `core-1.0.72`, OwnTV_Mobile, and OwnTV.Windows; unknown areas are
   marked explicitly.
-- [Known Differences](Known-Differences.md)
-- [Known Limitations](Known-Limitations.md)
-- [Upstream References](Upstream-References.md)
-- [GPL-3 Attribution](GPL-3-Attribution.md)
-- [ADR Index](ADR-Index.md) — no ADRs are recorded at the inspected commit.
+- [Known Differences](Known-Differences)
+- [Known Limitations](Known-Limitations)
+- [Upstream References](Upstream-References)
+- [GPL-3 Attribution](GPL-3-Attribution)
+- [ADR Index](ADR-Index) — no ADRs are recorded at the inspected commit.
 
 ## Source identification
 

@@ -29,7 +29,7 @@ source; `ImportPlaylistAsync(sourceName,origin,userAgent,referer,
 catchupPreferHls,epgUrl,progress,ct)`. Source name fallback localized default;
 origin trimmed; optional `EpgUrl` absolute HTTP(S); Xtream `get.php` detection
 can convert an M3U-form Xtream link to Xtream import; see
-[Xtream Integration](Xtream-Integration.md). `XtreamM3uLink.Parse`, prefer HLS,
+[Xtream Integration](Xtream-Integration). `XtreamM3uLink.Parse`, prefer HLS,
 `Xtream.IsXtreamAccountAsync`. `PlaylistPreferencesStore.SetRefreshAsync`,
 `SetDefaultSourceAsync`.
 
@@ -301,7 +301,7 @@ failed re-import; `RegisterEpgFeedsAsync`. `RefreshDuePlaylistsAsync`
 - `tests/OwnTV.Infrastructure.Storage.Tests/M3uPhase3Tests`: EPG header,
   duplicate names, re-import, failure source creation / preservation.
 - `tests/OwnTV.Infrastructure.Storage.Tests/{CatalogStorageTests,CatalogWriterDeleteSourceTests,PlaylistEditAndPruneTests,SourceResyncTests,SourceScopeTests,VodWriterResyncTests,EpgSourceTests,EpgFeedSourceLinkTests,CleanNamesImportTests}.cs`.
-- Full suite result in [Build and Testing](Build-and-Testing.md).
+- Full suite result in [Build and Testing](Build-and-Testing).
 
 ## Upstream comparison
 
