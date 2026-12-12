@@ -4,9 +4,9 @@
 
 Document verified OwnTV.Windows shell navigation, routes, callers, profile /
 feature visibility, player interactions, More / Settings / LocalSync / Downloads
-routing, source-page navigation, keyboard, state, persistence, errors,
-cancellation, tests, upstream comparison, and limitations at commit
-`218de57d3ce244249932bf09d3dd0048e02dea30`, version `0.3.3`.
+routing, source-page navigation, keyboard, mouse Back, state, persistence,
+errors, cancellation, tests, upstream comparison, and limitations at commit
+`fc2ee555315cee4fcf1d9e14cf7c7a4c8d8f54e6`, version `0.3.3`.
 
 ## Overview
 
@@ -70,6 +70,15 @@ No claim `GuideView` / `MoviesView` maintain own history.
 `ChannelChoiceWindow`, `PinPrompt`. No invented `SourceManagementView`.
 See [Source Management](Source-Management).
 
+**Home trending empty state.** `ShowTrendingEmptyState` shows `HeroEmptyAction`
+when `home_trending` is enabled. `MainWindow.OnHeroEmptyAction`
+(`MainWindow.xaml` `HeroEmptyAction.Click`; `MainWindow.xaml.cs` handler) calls
+`EnsureSettingsView().OpenTmdbApi()` and then `Navigate(ShellView.Settings)`.
+`SettingsView.OpenTmdbApi` calls `OpenRoute("leaf:tmdb-api")`; `OpenRoute`
+checks `SettingsCatalog.FindLeaf("tmdb-api")` and `FeatureVisibility.Leaf`
+before selecting the existing `TMDB API` leaf (`tmdbKey`, `tmdb_resync`).
+Source verified; no matching automated test or rendered test was found.
+
 ## Playback navigation
 
 `MainWindow.OpenChannelAsync`, `OnGuideChannelRequested`, `OnLiveChannelRequested`,
@@ -101,7 +110,111 @@ calls `OpenChannelAsync`. `PlayerView.ChannelNeighbour`. `PlayerView.PlayAsync`,
 - `MpvPlayer` raw mpv keyboard / mouse disabled (`input-default-bindings=no`,
   `input-vo-keyboard=no`); WPF handles interaction. `HwndHost`. Focus restoration
   beyond `SearchBox.Focus` not claimed. `MainWindow` `Automation`, `AutomationProperties`.
-- No rendered keyboard / mouse test.
+- **Mouse Back (XButton1).** Global back press support is in `Views/BackNavigation.cs`;
+  it does not add a second navigation implementation.
+  - **Lifecycle.** `App.OnStartup` calls `BackNavigation.Register`; `App.OnExit`
+    calls `BackNavigation.Unregister`. `Register` installs one `UIElement`
+    `Mouse.PreviewMouseDownEvent` class handler with `handledEventsToo=true`
+    (`OnPreviewMouseDown`), covering `MainWindow`, secondary windows, dialogs
+    and Popup content trees. It also installs a `WH_MOUSE_LL` (`14`) low-level
+    mouse hook. `Unregister` removes the low-level hook; removal of the WPF
+    class handler isn't claimed. `Register` itself is safe to call again.
+  - **Press recognition + no double execution.** `IsBackPress` accepts only
+    `MouseButton.XButton1` with `MouseButtonState.Pressed`. XButton2, Left /
+    Right, released presses and already `Handled` WPF presses aren't back
+    presses. `ProcessBackPress` runs only when `sender` is
+    `HighestUiElement(source)`, so tunneling ancestors don't execute repeatedly.
+    A consumed low-level-hook press returns `1` for XButton1 down;
+    `_swallowedUpPending` causes matching XButton1 up to be swallowed; hook
+    presses for other buttons pass through. Secondary-window presses are left
+    to the normal WPF route rather than intercepted by the surface hook.
+  - **Scope + eligibility.** `ResolveBackButton` searches the current visual
+    tree from `GetRoot(source)`; it doesn't cross Window / Popup / visual-tree
+    boundaries, and logical-only leaves are pruned. Non-visual sources are
+    handled safely. Candidates must derive from `ButtonBase`, have attached
+    `BackNavigation.IsBackButton="True"`, and be visible + enabled together with
+    every ancestor up to the searched root. Hidden / collapsed / disabled
+    buttons are ignored. `GetRoot`, `EnumerateTree`, `VisualRootOf`, `GetParent`.
+  - **Ranking.** Highest `BackNavigation.Priority` wins; equal priority chooses
+    deeper `DepthOf`; equal priority + depth chooses first document order.
+    `Priority` defaults to `SectionPriority`. Production priority inventory:
+    `OverlayPriority=100`, `PanelPriority=90`, `SubViewPriority=80`,
+    `PlayerPriority=60`, `SectionPriority=50`, `MenuPriority=10`. No eligible
+    marked button returns `false`; unmarked buttons are never triggered.
+  - **Execution.** `ExecuteButton` invokes `ButtonBase.OnClick` once through its
+    original pipeline: `Click` handlers plus `ICommand`, `CanExecute`,
+    `CommandParameter` / `Execute`; a command whose `CanExecute` is false doesn't
+    execute. `TryHandleBack` returns `true` only when a marked eligible button
+    was chosen.
+- **Verified marked Back inventory.**
+  - `ChannelChoiceWindow.CloseButton`, priority 100 → `OnClose` → `Cancel`;
+    `DialogResult=false`, `Close`. `OnChannelClicked`, which uses `DialogResult=true`,
+    isn't triggered by Back.
+  - `SettingsView` sheet dismiss, priority 100 → `OnDismissSheet`; `SheetOverlay`.
+  - `SettingsView`, runtime-created profile editor back (`profileBack`),
+    priority 90; returns to the profile list by clearing `selected` / `adding`
+    and calling `Render`. Dynamic `BackNavigation.SetIsBackButton` +
+    `BackNavigation.SetPriority`; no caption / `IsCancel` matching.
+  - `PlayerView` panel-close buttons on Aspect / Info / Sources / AudioTracks /
+    SubtitleOptions, priority 90 → `OnClosePanels` → `ClosePanels` +
+    `ShowOverlay`. `PlayerOverlay` panels and header share the Popup tree.
+  - `GuideView.CloseDetailsButton`, priority 90 → `OnCloseDetails`; clears
+    `_selected.IsSelected` / `_selected`, collapses `DetailsPanel`.
+  - `SportsView`, Game back + Multiview back, priority 90 → `OnGameBack`,
+    `OnMultiviewBack`. `OnGameBack` `StopMultiviewAsync`, `ShowPanel(HubPanel)`,
+    `LoadHubAsync`; `OnMultiviewBack` `StopMultiviewAsync`,
+    `ShowPanel(GamePanel)`. `ShowPanel` keeps production panels mutually exclusive.
+  - `DownloadsView.CloseButton`, priority 90 → `OnClose` → `_close`; `MoviesView`
+    constructs `DownloadsView` with `CloseDownloads`, which clears `DetailHost`,
+    collapses it and clears `_downloads`. `MoviesView`.
+  - `MovieDetailView.BackButton`, priority 80 (`SubViewPriority`) → `OnBack`
+    → `_back`; shared `MovieDetailView` covers Movies + Series contexts.
+  - `PlayerView.BackButton`, priority 60 → `OnBack` → `Back`; error-panel
+    Back, priority 60 → `OnBack`. Both ultimately reach `Back`, which
+    `ReportVodProgress(force: true)`, `RestoreWindowMode`, cancels `_epgLoad`,
+    `StopAsync`, clears `_active`, `_host.SetVisible(false)`, `ClosePanels`,
+    closes `PlayerOverlay`, `Visibility = Visibility.Collapsed`, stops
+    `_idleTimer` / `_startTimer`, and raises `BackRequested`.
+    `MainWindow.OnPlayerBack` → `Navigate(_returnView)`;
+    `MainWindow._navigatingFromPlayer` guards re-entry. `OnPlayerBack`.
+  - `SettingsView.BackButton`, `SettingsView.SettingsBackButton`, priority 50 →
+    `OnBack`; `MoreBackButton`, priority 10 → `OnBackToMore`. On an
+    `AddSourcePanel`, `OnBack` → `OnAddSourceBack`; otherwise `OnBack` →
+    `ShowRoot`. `OnBackToMore` → `BackToMoreRequested` → `Navigate(ShellView.More)`.
+    `OnDismissSheet` cancels `_testCts`, calls `_services.CancelMeasurement()`,
+    `HideSheet`.
+  - `MoreLeafView.BackButton`, priority 50 → `OnBack` → `BackRequested` →
+    `Navigate(ShellView.More)`. `LocalSyncView`, priority 50 → `OnBack` →
+    `BackRequested` → `Navigate(ShellView.More)`; leaving `LocalSync` stops
+    `StopHosting`. `LocalSync`.
+  - Other verified marked back buttons are not inferred from captions; only
+    explicitly marked `ButtonBase` instances above are claimed.
+- **Player non-visual surfaces.** `MainWindow` registers
+  `BackNavigation.NonVisualSurfacePressHandler = _playerView.TryHandleMouseBackPress`.
+  `PlayerView.TryHandleMouseBackPress` handles presses where `PreviewMouseDown`
+  can't reach overlay content because of native-airspace / transparent-Popup
+  fall-through (`VideoHost`, `PlayerOverlay`, `OverlayRoot`). It returns `false`
+  when `_active` is false. When active:
+  - if `PlayerOverlay.IsOpen` and `BackNavigation.TryHandleBack(OverlayRoot)`,
+    return `true`; visible panel-close (90) wins before Player Back (60);
+  - otherwise execute `BackButton` and return `true`. With the overlay hidden,
+    this executes header Back; with it open and no panel, panel-first-then-back
+    is stepwise across presses. `OnClosePanels`, `Back`. Player `Escape`
+    (`HandleKeyDown`, `MainWindow.OnKeyDown`) first `ClosePanels` +
+    `ShowOverlay` when `AnyPanelOpen`, else `Back`; Mouse Back uses the currently
+    visible marked button + `Priority`, matching stepwise unwinding, not a new
+    keyboard binding.
+- **Automated tests.** `tests/OwnTV.Desktop.App.Tests/BackNavigationTests.cs`
+  (`BackNavigationTests`): XButton1-only recognition; once-only dispatch;
+  marked / visible / enabled filtering; root + Popup + logical-tree boundaries;
+  `ColumnDefinition` safety; priority / depth / document-order; Click + command
+  (`CanExecute`, `CommandParameter`); Player header/error + panel precedence;
+  Player Popup vs shell isolation; Settings-style `100` → `90` → `50` → `10`
+  unwind; Sports panels; dynamic profile button; runtime-created button;
+  `ShouldInterceptSurfacePress`; `IsXButton1` high-word XButton1 detection.
+- No rendered keyboard test; mouse Back has in-process WPF tests, but no
+  rendered physical-mouse test recorded. Player video / transparent Popup
+  surfaces are source-verified; physical verification isn't claimed here.
 
 ## Localization + profile + feature visibility
 
@@ -131,6 +244,10 @@ No secrets.
 
 `DesktopContractTests`, `F8RolloutTests`, `MainWindow` references in tests,
 `SettingsCatalog`, `MoreLeafKind`, `Navigation`, `VodPinTests`, `ProfileManagerTests`.
+**`BackNavigationTests`** (`tests/OwnTV.Desktop.App.Tests/BackNavigationTests.cs`)
+covers the verified Mouse Back contract above; `BackNavigationTests` uses STA WPF
+elements, synthetic routed events for rejected presses, and pure predicates
+where a synthetic pressed XButton1 cannot represent physical OS button state.
 No rendered navigation test. Full automated suite result in Build and Testing;
 no test name invented. No claim Mobile navigation component tests apply.
 
@@ -140,32 +257,54 @@ no test name invented. No claim Mobile navigation component tests apply.
 |---|---|---|---|---|---|
 | Core has no Mobile shell navigation. | `MainActivity`, shell, bottom bar / floating rail, `AddSource`, `More`, `Settings`, `Guide`, `Live`, `Movies`, `Series`, `Sports`, `Player`, `Downloads`, `Profiles`, navigation-compose. | Single `MainWindow`, `ShellView`, `PlayerView`, `More*`, `Settings*`. | Partially verified | No Compose `Navigation`, no `Route`, no claim pixel parity; different route names. | Rendered navigation test + route inventory. |
 
+**Mouse Back comparison.** Upstream Core `core-1.0.72`
+(`2f5ff5368fd9218511a7632f44a3a97847aca359`) has no verified WPF shell;
+relevant inspected `core/src/main/java/tv/own/owntv/core/settings/RemoteShortcuts.kt`
+protects `KeyEvent.KEYCODE_BACK`, but no matching `XButton1` resolver was found;
+Core `RemoteShortcuts` doesn't prove mouse parity. Verified OwnTV Mobile commit
+`04db02b8ae6b6a73d6d8b787033ea0b17f4d6c9a` uses scoped `BackHandler`, e.g.
+`ui/player/PlayerScreen.kt` `BackHandler(onBack=stopAndExit)` +
+`BackHandler(enabled=locked)`, `ui/player/PlayerSheets.kt`
+`BackHandler(onBack=onDismiss)`, `ui/components/MobileSheetHost.kt`
+`PredictiveBackHandler`, `ui/screens/settings/SettingsScreen.kt`
+`LocalOnBackPressedDispatcherOwner` / `OnBackPressedDispatcher`, and screens /
+dialogs with `BackHandler`; no matching `XButton1` name was found in inspected
+`app/src/main`. Android back routing isn't evidence of Windows XButton1
+resolution. Windows verified `BackNavigation` source + `BackNavigationTests`;
+rendered hardware parity isn't claimed. No parity-status change.
+
 ## Known limitations
 
-- No complete keyboard shortcut list, mouse gesture list, focus inventory,
-  back-stack audit, accessibility check, rendered test, or real-device test.
+- No complete keyboard shortcut list; verified XButton1 Mouse Back inventory,
+  but no complete other-mouse-gesture list, focus inventory, back-stack audit,
+  accessibility check, rendered test, or real-device test.
 - No claim `MoreLeafKind.LocalSync`, `MoreLeafKind.Settings`, `ShellView.Downloads`,
   separate `SeriesView`, separate `DownloadsView`, `SourceManagementView`.
 - No claim `DownloadsView` route separate from `MoviesView`; verified
   `OnNavigateDownloads`, `MoreLeafKind.Downloads`, `DownloadsView` construction
   differences.
-- No claim `HeroVersions` implemented; rendered Home button has no verified action.
+- No claim `HeroVersions` implemented; `HeroVersions` has no verified action.
+  The separate `HeroEmptyAction` verified above isn't `HeroVersions`.
 - `CatchupCorrectionMin`, `Catchup`, `CatchupType`, `CatchupSource`, `CatchupDays`,
   `CatchupPreferHls`, `CatchupSource`, `CatchupType`, `CatchupCorrectionMin`
   aren't navigation; no claim.
-- No application source changes or ADR.
+- No ADR; this documentation task doesn't modify application source.
 
 ## Source references
 
 - **Repository:** `ruievmonteiro/OwnTV.Windows`; **version:** `0.3.3`;
-  **commit:** `218de57d3ce244249932bf09d3dd0048e02dea30`; **verification:** Verified
-  for `ShellView`, `Navigate`, triggers, More / Player / source paths read;
-  Partially verified for complete event / keyboard inventory.
+  **commit:** `fc2ee555315cee4fcf1d9e14cf7c7a4c8d8f54e6`; **verification:** Verified
+  for `ShellView`, `Navigate`, triggers, Mouse Back, More / Player / source
+  paths read; Partially verified for complete event / keyboard / mouse inventory.
 - `src/OwnTV.Desktop.App/Views/MainWindow.xaml`; `MainWindow.xaml.cs`.
-- `Views/{PlayerView,GuideView,MoviesView,MoreView,MoreLeafView,SettingsView,LiveView,SportsView,LocalSyncView}.*`.
-- `Views/{MoreLeafKind,SettingsCatalog,PairDeviceWindow,SyncDevicesWindow,BackupPasswordWindow,BackupPreviewWindow,UpdateWindow,ChannelChoiceWindow,PinPrompt}.*`.
+- `src/OwnTV.Desktop.App/Views/BackNavigation.cs`.
+- `src/OwnTV.Desktop.App/Views/PlayerView.xaml`; `PlayerView.xaml.cs`.
+- `src/OwnTV.Desktop.App/Views/{GuideView,MoviesView,MovieDetailView,MoreView,MoreLeafView,SettingsView,LiveView,SportsView,LocalSyncView,DownloadsView}.*`.
+- `src/OwnTV.Desktop.App/Views/{MoreLeafKind,SettingsCatalog,PairDeviceWindow,SyncDevicesWindow,BackupPasswordWindow,BackupPreviewWindow,UpdateWindow,ChannelChoiceWindow,PinPrompt}.*`.
 - `src/OwnTV.Desktop.App/App.xaml.cs`; `AppServices.cs`; `Localization/TranslationSource.cs`.
 - `src/OwnTV.Infrastructure.Storage/{SqliteUiSettings,SqlitePlaylistPreferences,SqliteSourceFilterStore}.cs`.
-- Relevant tests `DesktopContractTests`, `F8RolloutTests`, `ProfileManagerTests`, `VodPinTests`.
+- Relevant tests `BackNavigationTests`, `DesktopContractTests`, `F8RolloutTests`,
+  `ProfileManagerTests`, `VodPinTests`.
+- `tests/OwnTV.Desktop.App.Tests/BackNavigationTests.cs`.
 - **Upstream Core:** `ahXN00/OwnTV_Core`, `core-1.0.72`, commit `2f5ff5368fd9218511a7632f44a3a97847aca359`.
 - **Upstream Mobile:** `ahXN00/OwnTV_Mobile`, commit `04db02b8ae6b6a73d6d8b787033ea0b17f4d6c9a`, `app/src/main`, `MainActivity.kt`, `ui/shell`, `ui/screens/settings`, `ui/navigation`, `README.md`.
