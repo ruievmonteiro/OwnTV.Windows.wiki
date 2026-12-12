@@ -67,7 +67,12 @@ not fetched / shown; cache not claimed deleted. `SyncRemainderAsync` Xtream
 `Category`, `Search`, `Sort`, `Grid`, `List`, `Poster`, `Breadcrumb`,
 `CategoryItem`, `VodCard`, `_cards`, `_posterRows`, `_titles`. `VodSort.Provider`,
 `Name`, `Rating`, `Added`. Category `All`, `Favorites`, `History`, `__favorites__`,
-`__history__`. `VodCategoryKeys`. Search `name_search`, `CatalogText`. `SortKey`.
+`__history__`. `VodCategoryKeys`. Search `name_search`, `CatalogText`:
+All-categories search is FTS4 (`movies_fts`, `VodFilter.GlobalSearch`)
+since W8-3, category / Favorites / History keep folded LIKE substring
+(literal-escaped since W8-4) — see
+[Global VOD search (FTS4) and LIKE escaping](Catalog-and-Synchronization#global-vod-search-fts4-and-like-escaping).
+`SortKey`.
 `CategoryVisibility`, `VodCategoryVisibility`, `sources.categoryRegex`,
 `sources.showHiddenCategories`. `VodLockedCategories`, `UnlockedCategories`,
 `Locked`, `PinGate`, `VodPin`, `PinPrompt`, `KidsOnly`, `AdultCategoryClassifier`.

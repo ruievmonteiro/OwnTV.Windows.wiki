@@ -37,6 +37,10 @@ invented Radio-only source kind.
 `SqliteChannelQuery.StreamAsync`; `ChannelFilter`, `SourceId`, `CategoryId`,
 `Search`, `PageSize`, `AfterKey`. Keyset `(sort_key,source_id,native_id)`.
 `sort_key`, `name_search`, `CatalogText`, `CatalogText.LikePattern`. `deleted=0`.
+Global `StreamAsync` search is FTS4 `channels_fts MATCH` with `nameSearch`
+LIKE fallback since W8-2; Guide-scoped `ListGuideChannelsAsync` search
+remains LIKE — see
+[Global channel search (FTS4)](Catalog-and-Synchronization#global-channel-search-fts4).
 Source + category + search. `CategoryVisibility`, `sources.categoryRegex`,
 `sources.showHiddenCategories`, `CategoryNameFilter`. `KidsChannelQuery`,
 `AdultCategoryClassifier`, `Categories`, `Profile.IsKids`, `CurrentProfile`.

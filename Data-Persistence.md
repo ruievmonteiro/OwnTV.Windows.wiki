@@ -83,6 +83,28 @@ trending_items
 Indexes verified: `ix_channels_sort`, `ix_channels_category`, `ix_channels_source`,
 `ux_sources_kind_url_account`. VOD / EPG indexes listed per table.
 
+FTS4 search indexes (current `MobileDatabase` Room v57 schema, verified at
+Windows commit `e5382fcf1ae105601bf6faf308626d6ef558c7ad`):
+`channels_fts`, `movies_fts` and `series_fts` are external-content FTS4
+virtual tables (`tokenize=unicode61`, indexed column `name` only, content
+tables `channels` / `movies` / `series`), kept in sync by
+`room_fts_content_sync_*_fts_*` triggers, with `rowid` equal to the base
+table's `id`
+(`src/OwnTV.Infrastructure.Storage/Mobile/MobileSchema.Generated.cs`).
+`MobileChannelQuery.StreamAsync` matches `channels_fts` via
+`c.id IN (SELECT rowid FROM channels_fts WHERE channels_fts MATCH $fts)`
+when `FtsQuery.Build` produces an expression, otherwise keeps the
+`nameSearch` LIKE fallback — see
+[Catalog and Synchronization](Catalog-and-Synchronization#global-channel-search-fts4).
+Since W8-3, `MobileVodQuery` global (All-categories) search matches
+`movies_fts` / `series_fts` the same way (`t.id IN (SELECT rowid FROM
+{movies,series}_fts WHERE ... MATCH $fts)`), with the folded `nameSearch`
+LIKE (literal-escaped since W8-4) as fallback — see
+[Global VOD search (FTS4) and LIKE escaping](Catalog-and-Synchronization#global-vod-search-fts4-and-like-escaping).
+`episodes_fts` also exists in that schema (default tokenizer, no
+`unicode61`); W8-1–W8-4 did not modify any FTS table, trigger or the
+pre-existing Mobile DAO FTS methods (`Mobile/Daos/{Channel,Movie,Series}Dao.cs`).
+
 ### VOD tables
 
 | Table | Keys | Contents |
@@ -293,5 +315,11 @@ provider side effect can be rolled back.
 - [`src/OwnTV.Desktop.App/AppPaths.cs`](https://github.com/ruievmonteiro/OwnTV.Windows/blob/218de57d3ce244249932bf09d3dd0048e02dea30/src/OwnTV.Desktop.App/AppPaths.cs); [`AppDataPaths.cs`](https://github.com/ruievmonteiro/OwnTV.Windows/blob/218de57d3ce244249932bf09d3dd0048e02dea30/src/OwnTV.Infrastructure.Storage/AppDataPaths.cs).
 - `AGENTS.md` project pre-1.0 data policy.
 - Relevant tests `CatalogStorageTests`, `CatalogWriterDeleteSourceTests`, `SourceResyncTests`, `SourceScopeTests`, `VodWriterResyncTests`, `VodLibraryLazyEpisodesTests`, `VodDownloadPersistenceTests`, `EpgPersistenceTests`, `EpgSourceTests`, `SyncPersistenceTests`, `SyncStateStoreTests`, `ChannelFavoriteStoreTests`, `CatalogWriterDeleteSourceTests`, `AppDataPathsTests`, `AssetFileStoreTests`.
-- **Upstream Core:** `ahXN00/OwnTV_Core`, `core-1.0.72`, commit `2f5ff5368fd9218511a7632f44a3a97847aca359`, `core/schemas`, `core/src/main/java/tv/own/owntv/core/database`, `CHANGELOG.md`.
+- **W8 FTS update:** `ruievmonteiro/OwnTV.Windows` @ `e5382fcf1ae105601bf6faf308626d6ef558c7ad` —
+  [`src/OwnTV.Infrastructure.Storage/Mobile/MobileSchema.Generated.cs`](https://github.com/ruievmonteiro/OwnTV.Windows/blob/e5382fcf1ae105601bf6faf308626d6ef558c7ad/src/OwnTV.Infrastructure.Storage/Mobile/MobileSchema.Generated.cs) (`channels_fts` / `movies_fts` / `series_fts` FTS4 unicode61 + sync triggers; `index_channels_sourceId_remoteId` unique index, `NULL`s distinct);
+  [`src/OwnTV.Infrastructure.Storage/MobileChannelQuery.cs`](https://github.com/ruievmonteiro/OwnTV.Windows/blob/e5382fcf1ae105601bf6faf308626d6ef558c7ad/src/OwnTV.Infrastructure.Storage/MobileChannelQuery.cs);
+  [`src/OwnTV.Infrastructure.Storage/MobileVodQuery.cs`](https://github.com/ruievmonteiro/OwnTV.Windows/blob/e5382fcf1ae105601bf6faf308626d6ef558c7ad/src/OwnTV.Infrastructure.Storage/MobileVodQuery.cs);
+  [`src/OwnTV.Infrastructure.Storage/CatalogText.cs`](https://github.com/ruievmonteiro/OwnTV.Windows/blob/e5382fcf1ae105601bf6faf308626d6ef558c7ad/src/OwnTV.Infrastructure.Storage/CatalogText.cs) (`CatalogText.LikePattern`);
+  [`src/OwnTV.Core/FtsQuery.cs`](https://github.com/ruievmonteiro/OwnTV.Windows/blob/e5382fcf1ae105601bf6faf308626d6ef558c7ad/src/OwnTV.Core/FtsQuery.cs).
+- **Upstream Core:** `ahXN00/OwnTV_Core`, `core-1.0.72`, commit `2f5ff5368fd9218511a7632f44a3a97847aca359`, `core/schemas`, `core/src/main/java/tv/own/owntv/core/database`, `CHANGELOG.md`; FTS entities at `core/src/main/java/tv/own/owntv/core/database/entity/FtsEntities.kt` (`ChannelFtsEntity`, `MovieFtsEntity`, `SeriesFtsEntity`, FTS4 unicode61; `EpisodeFtsEntity` default tokenizer).
 - **Upstream Mobile:** `ahXN00/OwnTV_Mobile`, commit `04db02b8ae6b6a73d6d8b787033ea0b17f4d6c9a`, `settings.gradle.kts`, `app/build.gradle.kts`, `gradle/libs.versions.toml`.
